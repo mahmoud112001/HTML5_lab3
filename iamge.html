@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image</title>
+  </head>
+  <body>
+    <body>
+      <canvas id="myCanvas" width="600" height="400"> </canvas>
+
+      <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        const img = new Image();
+        img.src =
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZWlx5B-PRa-gl1kLHec4U15rlrfbjiVzefA&s";
+
+        img.onload = function () {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const text = "Made by Mahmoud Awad";
+
+          ctx.font = "bold 28px Arial";
+          ctx.fillStyle = "white";
+
+          // Shadow settings
+
+          ctx.shadowColor = "black";
+          ctx.shadowBlur = 0.5;
+          ctx.shadowOffsetX = 3;
+          ctx.shadowOffsetY = 5;
+
+          // Bottom-left position
+          const y = canvas.height - 30;
+          ctx.fillText(text, 20, y);
+        };
+      </script>
+    </body>
+  </body>
+</html>

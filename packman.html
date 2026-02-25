@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packman</title>
+</head>
+<body>
+
+    <style>
+       
+
+.pacman {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.mouth-top, .mouth-bottom {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: darkmagenta; 
+  border-radius: 100%;
+}
+
+
+.mouth-top {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 0% 50%);
+  animation: eat-top 0.4s infinite ease-in-out alternate;
+}
+
+.mouth-bottom {
+  clip-path: polygon(0% 50%, 100% 50%, 100% 100%, 0% 100%);
+  animation: eat-bottom 0.4s infinite ease-in-out alternate;
+}
+
+
+@keyframes eat-top {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-45deg); }
+}
+
+@keyframes eat-bottom {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(45deg); }
+}
+    </style>
+    <div class="pacman">
+  <div class="mouth-top"></div>
+  <div class="mouth-bottom"></div>
+</div>
+</body>
+</html>

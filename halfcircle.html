@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>halfcircle</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="400" height="400" style="border:1px solid red;"></canvas>
+
+    <script>
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+        
+        let flipCount = 0;
+        const maxFlips = 10;
+        const centerX = 200;
+        const centerY = 200;
+        const radius = 80;
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Determine what to show based on flipCount
+            const showBottom = flipCount % 2 === 0 || flipCount >= maxFlips;
+            const showTop = flipCount % 2 !== 0 || flipCount >= maxFlips;
+
+            // 1. Draw Bottom Half (Yellow-Red)
+            if (showBottom) {
+                const gradBottom = ctx.createConicGradient(Math.PI, centerX, centerY);
+                gradBottom.addColorStop(0, "red");
+                gradBottom.addColorStop(0.5, "yellow");
+                gradBottom.addColorStop(1, "red");
+
+                ctx.fillStyle = gradBottom;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, 0, Math.PI); 
+                ctx.fill();
+            }
+
+            // 2. Draw Top Half (Green-Blue)
+            if (showTop) {
+                const gradTop = ctx.createConicGradient(0, centerX, centerY);
+                gradTop.addColorStop(0, "blue");
+                gradTop.addColorStop(0.5, "green");
+                gradTop.addColorStop(1, "blue");
+
+                ctx.fillStyle = gradTop;
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, Math.PI, 0); // Draw top semi-circle
+                ctx.fill();
+            }
+
+            
+            if (flipCount < maxFlips) {
+                flipCount++;
+            } else {
+                clearInterval(animation);
+            }
+        }
+
+        // Run the flip every 250ms
+        const animation = setInterval(draw, 250);
+        draw();
+    </script>
+</body>
+</html>
